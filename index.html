@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samet Anaz — backend ve AI odaklı sistemler geliştiren bilgisayar mühendisliği öğrencisi.">
+  <title>Samet Anaz — Ana Sayfa</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">SAMET ANAZ</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="ana-menu">
+        <span class="visually-hidden">Menüyü aç/kapat</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="projeler.html">Projeler</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Karanlık modu aç/kapat">◐</button>
+    </div>
+  </header>
+
+  <main id="icerik" class="container">
+    <section class="hero">
+      <p class="kicker">PAFTA 01 · GENEL GÖRÜNÜM</p>
+      <h1 class="hero-title">MERHABA, BEN <span class="accent">SAMET.</span></h1>
+      <p class="lead">
+        Backend ve AI odaklı sistemler geliştiriyorum. Veri akışlarını, otomasyonu ve güvenilir
+        uygulama altyapılarını gerçek problemlerle birleştiriyorum.
+      </p>
+      <div class="actions">
+        <a class="button button-primary" href="projeler.html">Projelerimi incele →</a>
+        <a class="button button-ghost" href="iletisim.html">İletişime geç →</a>
+      </div>
+    </section>
+
+    <section class="materials" aria-labelledby="teknolojiler-baslik">
+      <h2 id="teknolojiler-baslik" class="label">TEKNOLOJİLER</h2>
+      <ul class="tag-list">
+        <li class="tag">Node.js</li>
+        <li class="tag">Express.js</li>
+        <li class="tag">REST API</li>
+        <li class="tag">MySQL</li>
+        <li class="tag">ASP.NET Core MVC</li>
+        <li class="tag">C#</li>
+        <li class="tag">Microsoft SQL Server</li>
+        <li class="tag">ESP32-CAM</li>
+        <li class="tag">Raspberry Pi</li>
+        <li class="tag">GPS</li>
+        <li class="tag">LLM akışları</li>
+        <li class="tag">Otomasyon</li>
+      </ul>
+    </section>
+
+    <section class="sheet" aria-labelledby="siteler-baslik">
+      <header class="sheet-strip">
+        <span class="label">PAFTA 02</span>
+        <h2 id="siteler-baslik">Geliştirdiğim Siteler</h2>
+      </header>
+      <ul class="site-list">
+        <li>
+          <article class="site-row">
+            <span class="mono">01</span>
+            <div>
+              <h3>Metropol Reklam</h3>
+              <p>Reklam ajansı için hizmet ve portföy sitesi.</p>
+            </div>
+            <a class="mono" href="https://metropolreklam.net" target="_blank" rel="noopener noreferrer">metropolreklam.net ↗</a>
+          </article>
+        </li>
+        <li>
+          <article class="site-row">
+            <span class="mono">02</span>
+            <div>
+              <h3>Bloom Flora</h3>
+              <p>Rize'deki çiçekçi için tanıtım sitesi ve blok tabanlı içerik yönetimi.</p>
+            </div>
+            <a class="mono" href="https://bloomflora.com.tr" target="_blank" rel="noopener noreferrer">bloomflora.com.tr ↗</a>
+          </article>
+        </li>
+        <li>
+          <article class="site-row">
+            <span class="mono">03</span>
+            <div>
+              <h3>Gelişim Şehircilik</h3>
+              <p>Şehir planlama ve kentsel dönüşüm firması için kurumsal site.</p>
+            </div>
+            <a class="mono" href="https://gelisimsehircilik.tr" target="_blank" rel="noopener noreferrer">gelisimsehircilik.tr ↗</a>
+          </article>
+        </li>
+        <li>
+          <article class="site-row">
+            <span class="mono">04</span>
+            <div>
+              <h3>Risederdur</h3>
+              <p>Dubai'deki mimarlık ve renovasyon stüdyosu için İngilizce ve Arapça site.</p>
+            </div>
+            <a class="mono" href="https://risederdur.com" target="_blank" rel="noopener noreferrer">risederdur.com ↗</a>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sheet" aria-labelledby="projeler-baslik">
+      <header class="sheet-strip">
+        <span class="label">PAFTA 03</span>
+        <h2 id="projeler-baslik">Seçilmiş Projeler</h2>
+        <a class="link-arrow" href="projeler.html">Tüm projeler →</a>
+      </header>
+      <!-- Proje kartları JavaScript ile data/projects.json dosyasından oluşturulacak. -->
+      <div class="project-grid" id="one-cikan-projeler"></div>
+    </section>
+
+    <section class="closing">
+      <h2>Bir fikrin mi var? Konuşalım.</h2>
+      <a class="button button-primary" href="iletisim.html">İletişime geç →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Samet Anaz</p>
+      <ul class="social-links">
+        <li><a href="https://github.com/SametAnaz" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/samet-anaz-995349291/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
