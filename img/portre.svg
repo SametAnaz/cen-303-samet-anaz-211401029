@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="Portre yer tutucu">
+  <rect width="320" height="400" fill="#e4e0d3"/>
+  <circle cx="160" cy="150" r="70" fill="#7b8697"/>
+  <path d="M40 400c0-80 54-130 120-130s120 50 120 130z" fill="#7b8697"/>
+</svg>

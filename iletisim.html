@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samet Anaz ile iletişime geçin: e-posta, GitHub, LinkedIn ve iletişim formu.">
+  <title>Samet Anaz — İletişim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">SAMET ANAZ</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="ana-menu">
+        <span class="visually-hidden">Menüyü aç/kapat</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="projeler.html">Projeler</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Karanlık modu aç/kapat">◐</button>
+    </div>
+  </header>
+
+  <main id="icerik" class="container">
+    <header class="page-header">
+      <p class="kicker">PAFTA · İLETİŞİM</p>
+      <h1 class="page-title">İletişime geç</h1>
+      <p class="lead">Proje, iş birliği veya teknik bir konu hakkında konuşmak için bana yazabilirsin.</p>
+    </header>
+
+    <div class="contact-layout">
+      <section class="sheet" aria-labelledby="bilgi-baslik">
+        <header class="sheet-strip">
+          <span class="label">PAFTA 01</span>
+          <h2 id="bilgi-baslik">İletişim Bilgileri</h2>
+        </header>
+        <dl class="spec">
+          <div><dt class="label">E-posta</dt><dd><a href="mailto:sametanaz.tr@gmail.com">sametanaz.tr@gmail.com</a></dd></div>
+          <div><dt class="label">GitHub</dt><dd><a href="https://github.com/SametAnaz" target="_blank" rel="noopener noreferrer">github.com/SametAnaz</a></dd></div>
+          <div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/samet-anaz-995349291/" target="_blank" rel="noopener noreferrer">linkedin.com/in/samet-anaz</a></dd></div>
+        </dl>
+      </section>
+
+      <section class="sheet" aria-labelledby="form-baslik">
+        <header class="sheet-strip">
+          <span class="label">PAFTA 02</span>
+          <h2 id="form-baslik">Mesaj Gönder</h2>
+        </header>
+        <form class="contact-form" id="iletisim-formu" novalidate>
+          <div class="form-field">
+            <label for="ad">Ad Soyad</label>
+            <input type="text" id="ad" name="ad" required minlength="3" maxlength="60" autocomplete="name">
+            <p class="field-error" id="ad-hata" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="eposta">E-posta</label>
+            <input type="email" id="eposta" name="eposta" required autocomplete="email">
+            <p class="field-error" id="eposta-hata" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="konu">Konu</label>
+            <select id="konu" name="konu" required>
+              <option value="">Seçiniz</option>
+              <option value="proje">Proje</option>
+              <option value="is-birligi">İş birliği</option>
+              <option value="diger">Diğer</option>
+            </select>
+            <p class="field-error" id="konu-hata" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="mesaj">Mesaj</label>
+            <textarea id="mesaj" name="mesaj" rows="6" required minlength="10" maxlength="1000"></textarea>
+            <p class="field-error" id="mesaj-hata" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="button button-primary">Gönder →</button>
+          <p class="form-feedback" id="form-geri-bildirim" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Samet Anaz</p>
+      <ul class="social-links">
+        <li><a href="https://github.com/SametAnaz" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/samet-anaz-995349291/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

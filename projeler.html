@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samet Anaz’ın geliştirdiği projeler; arama ve kategori filtresiyle.">
+  <title>Samet Anaz — Projeler</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">SAMET ANAZ</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="ana-menu">
+        <span class="visually-hidden">Menüyü aç/kapat</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="projeler.html" aria-current="page">Projeler</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Karanlık modu aç/kapat">◐</button>
+    </div>
+  </header>
+
+  <main id="icerik" class="container">
+    <header class="page-header">
+      <p class="kicker">PAFTA · PROJELER</p>
+      <h1 class="page-title">Projelerim</h1>
+      <p class="lead">Backend, kurumsal web ve IoT alanlarında yer aldığım projeler.</p>
+    </header>
+
+    <section class="filters" aria-label="Projeleri filtrele">
+      <label for="proje-arama" class="label">Ara</label>
+      <input type="search" id="proje-arama" placeholder="Proje adı veya teknoloji…">
+      <div class="filter-buttons" role="group" aria-label="Kategori">
+        <button type="button" class="filter-button is-active" data-category="tumu">Tümü</button>
+      </div>
+    </section>
+
+    <!-- Yükleniyor / hata mesajları ve proje kartları JavaScript ile doldurulacak. -->
+    <p class="status-message" id="proje-durum" role="status" aria-live="polite"></p>
+    <div class="project-grid" id="proje-listesi"></div>
+
+    <section class="sheet" aria-labelledby="github-baslik">
+      <header class="sheet-strip">
+        <span class="label">PAFTA 02</span>
+        <h2 id="github-baslik">GitHub Depolarım</h2>
+      </header>
+      <!-- Depolar GitHub API'den çekilecek. -->
+      <p class="status-message" id="github-durum" role="status" aria-live="polite"></p>
+      <ul class="repo-list" id="github-listesi"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Samet Anaz</p>
+      <ul class="social-links">
+        <li><a href="https://github.com/SametAnaz" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/samet-anaz-995349291/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
