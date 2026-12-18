@@ -608,3 +608,386 @@ main > .page-header + * {
 .social-links a:focus-visible {
   text-decoration: underline;
 }
+
+/* ==========================================================================
+   9. Kart ızgaraları (Grid)
+   ========================================================================== */
+
+/* Proje kartları: js/projects.js tarafından oluşturulur */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5);
+}
+
+.project-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+.project-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--paper-sunken);
+  border-bottom: 1px solid var(--line);
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.project-body .label {
+  color: var(--mark);
+}
+
+.project-body p {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+/* Ana sayfadaki "Geliştirdiğim Siteler" satırları */
+.site-list > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.site-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.site-row:hover {
+  background: var(--paper-sunken);
+}
+
+.site-row > .mono:first-child {
+  color: var(--mark);
+  font-size: 0.85rem;
+  padding-left: var(--space-2);
+}
+
+.site-row p {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.site-row a.mono {
+  font-size: 0.8rem;
+  padding-right: var(--space-2);
+}
+
+/* Hakkımda: uzmanlık kartları */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-5);
+}
+
+.skill {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: border-color var(--duration) var(--ease);
+}
+
+.skill:hover {
+  border-color: var(--mark);
+}
+
+.skill h3 {
+  margin-bottom: var(--space-4);
+}
+
+/* Hakkımda: numaralı odak noktaları */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-4);
+  counter-reset: odak;
+}
+
+.focus-grid li {
+  counter-increment: odak;
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  font-weight: 600;
+}
+
+.focus-grid li::before {
+  content: "0" counter(odak);
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--mark);
+}
+
+/* Hakkımda: başlık + portre */
+.about-hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.portrait {
+  position: relative;
+  justify-self: center;
+  max-width: 320px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+
+.portrait img {
+  width: 100%;
+  filter: grayscale(0.2);
+}
+
+/* GitHub depo listesi */
+.repo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4);
+}
+
+.repo-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: border-color var(--duration) var(--ease);
+}
+
+.repo-item:hover,
+.repo-item:focus-within {
+  border-color: var(--mark);
+}
+
+.repo-item p {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+/* ==========================================================================
+   10. Arama ve filtreler
+   ========================================================================== */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.filters input[type="search"] {
+  flex: 1 1 260px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-button {
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.filter-button:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.filter-button.is-active {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Yükleniyor / hata / boş sonuç mesajları */
+.status-message {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.status-message:empty {
+  display: none;
+}
+
+.status-message:not(:empty) {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--ink-faint);
+  background: var(--paper-sunken);
+}
+
+.status-message.is-error {
+  color: var(--mark);
+  border-left-color: var(--mark);
+}
+
+/* ==========================================================================
+   11. İletişim sayfası ve form alanları
+   ========================================================================== */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.spec > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px dashed var(--line);
+}
+
+.spec dd {
+  overflow-wrap: anywhere;
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.form-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--ink-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--highlight);
+}
+
+/* Hatalı alan: js/form.js .is-invalid sınıfını ekler */
+.form-field.is-invalid input,
+.form-field.is-invalid select,
+.form-field.is-invalid textarea {
+  border-color: var(--mark);
+}
+
+.field-error {
+  min-height: 1.2em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--mark);
+}
+
+.contact-form .button {
+  justify-self: start;
+}
+
+.form-feedback:empty {
+  display: none;
+}
+
+.form-feedback {
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border-left: 3px solid var(--ink);
+  background: var(--paper-sunken);
+}
+
+.form-feedback.is-success {
+  border-left-color: #2f7d4a;
+}
