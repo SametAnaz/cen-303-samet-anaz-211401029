@@ -36,6 +36,4 @@ yeniden yazılmış hâlidir.
 
 *(Geliştirme sürecinde doldurulacak.)*
 
-## Yapay zekâ kullanımı beyanı
 
-*(Geliştirme sürecinde doldurulacak.)*
