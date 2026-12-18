@@ -704,6 +704,11 @@ main > .page-header + * {
 .site-row a.mono {
   font-size: 0.8rem;
   padding-right: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.site-row > div {
+  min-width: 0;
 }
 
 /* Hakkımda: uzmanlık kartları */
