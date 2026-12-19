@@ -107,7 +107,40 @@ function setupMobileMenu() {
   });
 }
 
+/* ---------- Kaydırınca görünme animasyonu ---------- */
+
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const revealSelector = ".hero, .materials, .page-header, .sheet, .closing";
+
+// Tarayıcı desteklemiyorsa veya kullanıcı hareketi azaltmak istiyorsa gözlemci oluşturulmaz.
+const revealObserver =
+  "IntersectionObserver" in window && !reducedMotionQuery.matches
+    ? new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      )
+    : null;
+
+// Diğer betikler (ör. JSON'dan oluşturulan proje kartları) de bu fonksiyonu kullanabilir.
+function observeReveal(element) {
+  if (!revealObserver) return;
+  element.classList.add("reveal");
+  revealObserver.observe(element);
+}
+
+function setupRevealAnimations() {
+  document.querySelectorAll(revealSelector).forEach(observeReveal);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupThemeToggle();
   setupMobileMenu();
+  setupRevealAnimations();
 });

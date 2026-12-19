@@ -1211,3 +1211,41 @@ textarea:focus {
     transform: translateY(-6px) rotate(-45deg);
   }
 }
+
+/* ==========================================================================
+   13. Kaydırınca görünme animasyonu
+   js/main.js, ekrana giren bölümlere .is-visible sınıfını ekler.
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease),
+    background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hareketi azaltmak isteyen kullanıcılar için animasyonlar kapatılır */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
