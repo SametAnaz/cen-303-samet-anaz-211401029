@@ -996,3 +996,217 @@ textarea:focus {
 .form-feedback.is-success {
   border-left-color: #2f7d4a;
 }
+
+/* ==========================================================================
+   12. Duyarlı düzen (medya sorguları)
+   Telefon: ≤600px · Tablet: 601–1024px · Masaüstü: ≥1025px
+   ========================================================================== */
+
+/* --- Masaüstü (≥1025px) --- */
+@media (min-width: 1025px) {
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .focus-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .contact-layout {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  /* Hakkımda: solda başlık ve açıklama, sağda portre */
+  .about-hero {
+    grid-template-columns: 1fr 320px;
+    grid-template-areas:
+      "baslik portre"
+      "aciklama portre";
+    column-gap: var(--space-8);
+  }
+
+  .about-hero > div {
+    grid-area: baslik;
+    align-self: end;
+  }
+
+  .about-hero > .lead {
+    grid-area: aciklama;
+    align-self: start;
+  }
+
+  .about-hero > .portrait {
+    grid-area: portre;
+  }
+}
+
+/* --- Tablet (601–1024px) --- */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .project-grid,
+  .focus-grid,
+  .repo-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero {
+    grid-template-columns: 1fr 240px;
+  }
+
+  .about-hero > .lead {
+    grid-column: 1 / -1;
+  }
+
+  .about-hero > .portrait {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+/* --- Telefon (≤600px) --- */
+@media (max-width: 600px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  main {
+    padding-block: var(--space-5) var(--space-7);
+  }
+
+  main > section + section,
+  main > header + section,
+  main > .page-header + * {
+    margin-top: var(--space-6);
+  }
+
+  .sheet {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .hero {
+    padding-top: var(--space-4);
+  }
+
+  .actions .button {
+    flex: 1 1 100%;
+  }
+
+  .closing {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .link-arrow {
+    margin-left: 0;
+  }
+
+  /* Site satırı: numara solda, metin ve bağlantı alt alta */
+  .site-row {
+    grid-template-columns: 2.25rem 1fr;
+    align-items: start;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .site-row > .mono:first-child {
+    padding-left: 0;
+    padding-top: 0.2rem;
+  }
+
+  .site-row a.mono {
+    grid-column: 2;
+    padding-right: 0;
+  }
+
+  .spec > div {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .filters .label {
+    flex-basis: 100%;
+  }
+
+  .contact-form .button {
+    justify-self: stretch;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* --- Mobil menü ---
+     JavaScript çalıştığında <html> öğesine .js eklenir; menü yalnızca o zaman
+     katlanır. JS yoksa bağlantılar her zaman görünür kalır. */
+  .js .menu-toggle {
+    display: inline-flex;
+    order: 2;
+  }
+
+  .js .theme-toggle {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .js .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows var(--duration) var(--ease), visibility 0s linear var(--duration);
+  }
+
+  .js .site-nav > ul {
+    min-height: 0;
+    overflow: hidden;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .js .site-nav.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--duration) var(--ease), visibility 0s;
+  }
+
+  .js .site-nav li + li {
+    border-top: 1px dashed var(--line);
+  }
+
+  .js .site-nav a {
+    display: block;
+    padding-block: var(--space-3);
+  }
+
+  .js .site-nav a::after {
+    right: auto;
+    width: 2rem;
+  }
+
+  .js .site-nav.is-open > ul {
+    padding-bottom: var(--space-3);
+  }
+
+  /* Menü açıkken hamburger simgesi X'e dönüşür */
+  .menu-toggle[aria-expanded="true"] .menu-icon {
+    background: transparent;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
