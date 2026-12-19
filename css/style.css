@@ -44,6 +44,7 @@
 
 /* Karanlık tema: js/main.js <html> öğesine .dark sınıfını ekler. */
 .dark {
+  color-scheme: dark;
   --paper: #0f2747;
   --paper-raised: #153258;
   --paper-sunken: #0a1c35;

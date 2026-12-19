@@ -7,6 +7,64 @@ const rootElement = document.documentElement;
 // CSS'in JavaScript'e bağlı kuralları (mobil menünün katlanması gibi) .js sınıfına bakar.
 rootElement.classList.add("js");
 
+/* ---------- Karanlık mod ---------- */
+
+const themeStorageKey = "tema";
+const darkSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+// localStorage gizli pencerede veya engellendiğinde hata verebilir; bu durumda tema yalnızca bu oturumda geçerli olur.
+function readSavedTheme() {
+  try {
+    return localStorage.getItem(themeStorageKey);
+  } catch {
+    return null;
+  }
+}
+
+function saveTheme(themeName) {
+  try {
+    localStorage.setItem(themeStorageKey, themeName);
+  } catch {
+    // Kaydedilemezse sessizce devam edilir.
+  }
+}
+
+function applyTheme(themeName) {
+  rootElement.classList.toggle("dark", themeName === "dark");
+}
+
+function updateThemeButton(themeButton) {
+  const isDark = rootElement.classList.contains("dark");
+  themeButton.setAttribute("aria-pressed", String(isDark));
+  themeButton.setAttribute("aria-label", isDark ? "Açık temaya geç" : "Karanlık temaya geç");
+}
+
+// Kayıtlı tercih yoksa işletim sisteminin tercihi kullanılır.
+// Bu satır sayfa çizilmeden önce çalıştığı için açık temadan karanlığa "yanıp sönme" olmaz.
+applyTheme(readSavedTheme() || (darkSchemeQuery.matches ? "dark" : "light"));
+
+function setupThemeToggle() {
+  const themeButton = document.querySelector(".theme-toggle");
+  if (!themeButton) return;
+
+  updateThemeButton(themeButton);
+
+  themeButton.addEventListener("click", () => {
+    const nextTheme = rootElement.classList.contains("dark") ? "light" : "dark";
+    applyTheme(nextTheme);
+    saveTheme(nextTheme);
+    updateThemeButton(themeButton);
+  });
+
+  // Kullanıcı siteden bir seçim yapmadıysa sistem teması değişince site de değişir.
+  darkSchemeQuery.addEventListener("change", (event) => {
+    if (!readSavedTheme()) {
+      applyTheme(event.matches ? "dark" : "light");
+      updateThemeButton(themeButton);
+    }
+  });
+}
+
 /* ---------- Mobil menü ---------- */
 
 const mobileBreakpoint = window.matchMedia("(max-width: 600px)");
@@ -50,5 +108,6 @@ function setupMobileMenu() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupThemeToggle();
   setupMobileMenu();
 });
