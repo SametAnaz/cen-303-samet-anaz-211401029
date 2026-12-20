@@ -1,0 +1,35 @@
+[
+  {
+    "id": "okula-bukula",
+    "title": "Okula Bukula",
+    "categories": ["AI", "Backend"],
+    "summary": "Sınav değerlendirmelerini, öğrencinin eksiklerini anlamaya yardımcı olan verilere dönüştüren platform.",
+    "tags": ["AI destekli değerlendirme", "Backend", "iOS/macOS"],
+    "image": "img/okula-bukula.svg",
+    "imageAlt": "Okula Bukula çizimi: işaretlenmiş sınav kâğıdı ve konu bazlı başarı grafiği",
+    "github": null,
+    "featured": true
+  },
+  {
+    "id": "it-asset-management",
+    "title": "IT Asset Management",
+    "categories": ["Web", "Kurumsal sistemler"],
+    "summary": "Kurumsal cihazların zimmet, devir ve iade süreçlerini takip eden varlık yönetim sistemi.",
+    "tags": ["ASP.NET Core MVC", "C#", "Microsoft SQL Server"],
+    "image": "img/it-asset.svg",
+    "imageAlt": "IT Asset Management çizimi: etiketli bilgisayar ve dizüstü arasında zimmet devri oku",
+    "github": "https://github.com/SametAnaz/ITAssetManagement",
+    "featured": true
+  },
+  {
+    "id": "inekwiz",
+    "title": "İnekWiz",
+    "categories": ["IoT", "Akıllı tarım"],
+    "summary": "Çiftliklerde konum, çevre ve görüntü verilerini birlikte ele alan akıllı takip sistemi.",
+    "tags": ["ESP32-CAM", "GPS", "Raspberry Pi"],
+    "image": "img/inekwiz.svg",
+    "imageAlt": "İnekWiz çizimi: arazi haritası üzerinde GPS konum işareti, kamera ve sinyal dalgaları",
+    "github": null,
+    "featured": true
+  }
+]

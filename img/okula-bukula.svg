@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Okula Bukula: işaretlenmiş sınav kâğıdı ve başarı grafiği">
+  <defs>
+    <pattern id="izgara" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#17253d" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="200" fill="#f6f4ec"/>
+  <rect width="320" height="200" fill="url(#izgara)"/>
+  <g fill="none" stroke="#17253d" stroke-width="2">
+    <!-- Sınav kâğıdı -->
+    <path d="M40 30h92l20 20v120H40z" fill="#efece2"/>
+    <path d="M132 30v20h20"/>
+    <path d="M56 70h56M56 98h64M56 126h48M56 154h60" stroke-opacity=".5"/>
+  </g>
+  <g fill="none" stroke="#ba2c19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M124 64l6 7 12-14"/>
+    <path d="M128 92l12 12M140 92l-12 12"/>
+    <path d="M124 120l6 7 12-14"/>
+  </g>
+  <!-- Konu bazlı başarı grafiği -->
+  <g stroke="#17253d" stroke-width="2">
+    <path d="M190 40v130h100" fill="none"/>
+    <rect x="202" y="96" width="18" height="74" fill="#17253d"/>
+    <rect x="230" y="128" width="18" height="42" fill="#ba2c19" stroke="#ba2c19"/>
+    <rect x="258" y="74" width="18" height="96" fill="#17253d"/>
+  </g>
+  <path d="M202 86l36 30 32-56" fill="none" stroke="#f3d44c" stroke-width="3" stroke-linecap="round"/>
+  <text x="190" y="30" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#4a5870">EKSİK ANALİZİ</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="IT Asset Management: bilgisayardan dizüstüne zimmet devri">
+  <defs>
+    <pattern id="izgara" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#17253d" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="200" fill="#f6f4ec"/>
+  <rect width="320" height="200" fill="url(#izgara)"/>
+  <g fill="none" stroke="#17253d" stroke-width="2" stroke-linejoin="round">
+    <!-- Masaüstü bilgisayar -->
+    <rect x="34" y="48" width="96" height="66" fill="#efece2"/>
+    <path d="M70 114l-6 22h36l-6-22M56 136h52"/>
+    <!-- Dizüstü bilgisayar -->
+    <rect x="198" y="66" width="80" height="52" fill="#efece2"/>
+    <path d="M186 118h104l-8 14h-88z" fill="#efece2"/>
+  </g>
+  <!-- Envanter etiketleri -->
+  <g font-family="monospace" font-size="9" fill="#17253d">
+    <rect x="48" y="62" width="44" height="16" fill="#f3d44c"/>
+    <text x="52" y="73">PC-014</text>
+    <rect x="212" y="80" width="44" height="16" fill="#f3d44c"/>
+    <text x="216" y="91">NB-207</text>
+  </g>
+  <!-- Zimmet devri oku -->
+  <g fill="none" stroke="#ba2c19" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 80c18-16 34-16 48 0" stroke-dasharray="5 5"/>
+    <path d="M180 72l8 8-11 3"/>
+    <path d="M188 108c-18 16-34 16-48 0" stroke-dasharray="5 5"/>
+    <path d="M148 116l-8-8 11-3"/>
+  </g>
+  <text x="34" y="168" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#4a5870">ZİMMET · DEVİR · İADE</text>
+</svg>
