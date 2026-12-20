@@ -240,13 +240,101 @@ async function loadProjectsPage(container) {
   });
 }
 
+/* ---------- Projeler sayfası: GitHub API'den depolar ---------- */
+
+// Anahtarsız, herkese açık GitHub REST API uç noktası (saatte 60 istek sınırı vardır).
+const GITHUB_REPOS_URL = "https://api.github.com/users/SametAnaz/repos?sort=updated&per_page=6";
+
+function formatDate(isoDate) {
+  return new Date(isoDate).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function createRepoItem(repo) {
+  const listItem = createElementWithText("li", "repo-item");
+
+  const title = document.createElement("h3");
+  // API'den gelen adres yalnızca github.com'a aitse bağlantı yapılır.
+  if (isSafeUrl(repo.html_url) && new URL(repo.html_url).hostname === "github.com") {
+    title.append(createExternalLink(repo.html_url, repo.name));
+  } else {
+    title.textContent = repo.name;
+  }
+
+  const description = createElementWithText("p", "", repo.description || "Açıklama eklenmemiş.");
+
+  const meta = createElementWithText("div", "repo-meta");
+  if (repo.language) meta.append(createElementWithText("span", "", repo.language));
+  meta.append(
+    createElementWithText("span", "", `★ ${repo.stargazers_count}`),
+    createElementWithText("span", "", `Güncellendi: ${formatDate(repo.updated_at)}`)
+  );
+
+  listItem.append(title, description, meta);
+  return listItem;
+}
+
+// İstek sınırı aşıldığında GitHub 403 veya 429 döndürür; sınırın ne zaman sıfırlanacağı başlıkta yazar.
+function describeGithubError(response) {
+  const isLimitStatus = response.status === 403 || response.status === 429;
+  const isRateLimited = isLimitStatus && response.headers.get("x-ratelimit-remaining") === "0";
+
+  if (isRateLimited) {
+    const resetSeconds = Number(response.headers.get("x-ratelimit-reset"));
+    const resetTime = resetSeconds
+      ? new Date(resetSeconds * 1000).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+      : "";
+    return resetTime
+      ? `GitHub istek sınırına ulaşıldı. Saat ${resetTime} sonrasında tekrar deneyin.`
+      : "GitHub istek sınırına ulaşıldı. Biraz sonra tekrar deneyin.";
+  }
+  if (isLimitStatus) {
+    // Başlık okunamasa da anahtarsız isteklerde 403/429 çoğunlukla istek sınırından kaynaklanır.
+    return "GitHub isteği reddetti; saatlik istek sınırı dolmuş olabilir. Biraz sonra tekrar deneyin.";
+  }
+  return `GitHub depoları alınamadı (sunucu ${response.status} kodu döndürdü).`;
+}
+
+async function loadGithubRepos(listElement) {
+  const statusElement = document.getElementById("github-durum");
+  setStatus(statusElement, "GitHub depoları yükleniyor…");
+
+  let response;
+  try {
+    response = await fetch(GITHUB_REPOS_URL, { headers: { Accept: "application/vnd.github+json" } });
+  } catch {
+    setStatus(statusElement, "GitHub'a bağlanılamadı. İnternet bağlantınızı kontrol edin.", true);
+    return;
+  }
+
+  if (!response.ok) {
+    setStatus(statusElement, describeGithubError(response), true);
+    return;
+  }
+
+  try {
+    const repos = await response.json();
+    if (!Array.isArray(repos)) throw new Error("Beklenmeyen yanıt biçimi");
+
+    if (repos.length === 0) {
+      setStatus(statusElement, "Henüz herkese açık depo bulunmuyor.");
+      return;
+    }
+    listElement.replaceChildren(...repos.map(createRepoItem));
+    setStatus(statusElement, "");
+  } catch (error) {
+    setStatus(statusElement, `GitHub yanıtı okunamadı (${error.message}).`, true);
+  }
+}
+
 /* ---------- Başlatma ---------- */
 
 // Bu dosya hem ana sayfada hem projeler sayfasında yüklenir; hangi öğe varsa o bölüm çalışır.
 const featuredContainer = document.getElementById("one-cikan-projeler");
 const siteListElement = document.getElementById("site-listesi");
 const projectListContainer = document.getElementById("proje-listesi");
+const githubListElement = document.getElementById("github-listesi");
 
 if (featuredContainer) loadFeaturedProjects(featuredContainer);
 if (siteListElement) loadSites(siteListElement);
 if (projectListContainer) loadProjectsPage(projectListContainer);
+if (githubListElement) loadGithubRepos(githubListElement);

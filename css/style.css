@@ -399,7 +399,8 @@ main {
 
 main > section + section,
 main > header + section,
-main > .page-header + * {
+main > .page-header + *,
+main > .project-grid + section {
   margin-top: var(--space-7);
 }
 
@@ -1083,7 +1084,8 @@ textarea:focus {
 
   main > section + section,
   main > header + section,
-  main > .page-header + * {
+  main > .page-header + *,
+  main > .project-grid + section {
     margin-top: var(--space-6);
   }
 
