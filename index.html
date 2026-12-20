@@ -7,6 +7,7 @@
   <title>Samet Anaz — Ana Sayfa</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js"></script>
+  <script src="js/projects.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -67,48 +68,9 @@
         <span class="label">PAFTA 02</span>
         <h2 id="siteler-baslik">Geliştirdiğim Siteler</h2>
       </header>
-      <ul class="site-list">
-        <li>
-          <article class="site-row">
-            <span class="mono">01</span>
-            <div>
-              <h3>Metropol Reklam</h3>
-              <p>Reklam ajansı için hizmet ve portföy sitesi.</p>
-            </div>
-            <a class="mono" href="https://metropolreklam.net" target="_blank" rel="noopener noreferrer">metropolreklam.net ↗</a>
-          </article>
-        </li>
-        <li>
-          <article class="site-row">
-            <span class="mono">02</span>
-            <div>
-              <h3>Bloom Flora</h3>
-              <p>Rize'deki çiçekçi için tanıtım sitesi ve blok tabanlı içerik yönetimi.</p>
-            </div>
-            <a class="mono" href="https://bloomflora.com.tr" target="_blank" rel="noopener noreferrer">bloomflora.com.tr ↗</a>
-          </article>
-        </li>
-        <li>
-          <article class="site-row">
-            <span class="mono">03</span>
-            <div>
-              <h3>Gelişim Şehircilik</h3>
-              <p>Şehir planlama ve kentsel dönüşüm firması için kurumsal site.</p>
-            </div>
-            <a class="mono" href="https://gelisimsehircilik.tr" target="_blank" rel="noopener noreferrer">gelisimsehircilik.tr ↗</a>
-          </article>
-        </li>
-        <li>
-          <article class="site-row">
-            <span class="mono">04</span>
-            <div>
-              <h3>Risederdur</h3>
-              <p>Dubai'deki mimarlık ve renovasyon stüdyosu için İngilizce ve Arapça site.</p>
-            </div>
-            <a class="mono" href="https://risederdur.com" target="_blank" rel="noopener noreferrer">risederdur.com ↗</a>
-          </article>
-        </li>
-      </ul>
+      <!-- Site satırları JavaScript ile data/sites.json dosyasından oluşturulur. -->
+      <p class="status-message" id="site-durum" role="status" aria-live="polite"></p>
+      <ul class="site-list" id="site-listesi"></ul>
     </section>
 
     <section class="sheet" aria-labelledby="projeler-baslik">
@@ -117,7 +79,8 @@
         <h2 id="projeler-baslik">Seçilmiş Projeler</h2>
         <a class="link-arrow" href="projeler.html">Tüm projeler →</a>
       </header>
-      <!-- Proje kartları JavaScript ile data/projects.json dosyasından oluşturulacak. -->
+      <!-- Proje kartları JavaScript ile data/projects.json dosyasından oluşturulur. -->
+      <p class="status-message" id="one-cikan-durum" role="status" aria-live="polite"></p>
       <div class="project-grid" id="one-cikan-projeler"></div>
     </section>
 
