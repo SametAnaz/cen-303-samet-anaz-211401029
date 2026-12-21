@@ -868,6 +868,7 @@ main > .project-grid + section {
 
 /* Yükleniyor / hata / boş sonuç mesajları */
 .status-message {
+  max-width: none;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--ink-muted);
@@ -988,6 +989,7 @@ textarea:focus {
 }
 
 .form-feedback {
+  max-width: none;
   padding: var(--space-3) var(--space-4);
   font-family: var(--font-mono);
   font-size: 0.85rem;
