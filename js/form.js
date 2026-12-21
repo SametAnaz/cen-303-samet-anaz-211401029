@@ -65,6 +65,50 @@ function setFeedback(message, isSuccess) {
   feedbackElement.classList.toggle("is-success", isSuccess);
 }
 
+/* ---------- Form taslağı (localStorage) ---------- */
+
+// Yazılanlar her değişiklikte bu anahtarla saklanır; sayfa kapansa bile geri yüklenir.
+const DRAFT_STORAGE_KEY = "iletisim-taslagi";
+
+function saveDraft(fields) {
+  const draft = Object.fromEntries(fields.map((field) => [field.name, field.value]));
+  try {
+    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+  } catch {
+    // Gizli pencere veya dolu depolama: taslak kaydedilemez, form yine çalışır.
+  }
+}
+
+function clearDraft() {
+  try {
+    localStorage.removeItem(DRAFT_STORAGE_KEY);
+  } catch {
+    // Silinemezse yapılacak bir şey yok.
+  }
+}
+
+// Kayıtlı taslağı forma yazar; bir şey geri yüklendiyse true döndürür.
+function restoreDraft(fields) {
+  let draft;
+  try {
+    draft = JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+  if (!draft || typeof draft !== "object") return false;
+
+  let restoredAny = false;
+  fields.forEach((field) => {
+    const savedValue = draft[field.name];
+    // Yalnızca metin değerler alınır; konu alanında listede olmayan değerler yok sayılır.
+    if (typeof savedValue !== "string" || savedValue === "") return;
+    if (field.name === "konu" && !ALLOWED_SUBJECTS.includes(savedValue)) return;
+    field.value = savedValue;
+    restoredAny = true;
+  });
+  return restoredAny;
+}
+
 /* ---------- Olaylar ---------- */
 
 function setupContactForm() {
@@ -89,6 +133,7 @@ function setupContactForm() {
       true
     );
     contactForm.reset();
+    clearDraft();
     fields.forEach((field) => showFieldError(field, ""));
   });
 
@@ -103,7 +148,15 @@ function setupContactForm() {
     }
     // Yeni bir düzenleme başladığında eski başarı/uyarı mesajı kaldırılır.
     setFeedback("", false);
+    saveDraft(fields);
   });
+
+  // Bazı tarayıcılar <select> için yalnızca change olayı gönderir.
+  contactForm.addEventListener("change", () => saveDraft(fields));
+
+  if (restoreDraft(fields)) {
+    setFeedback("Daha önce yazdığın taslak geri yüklendi. Göndermeden önce kontrol edebilirsin.", false);
+  }
 
   // Alandan çıkınca (blur): dolu bir alan hemen kontrol edilir; boş alana dokunup geçmek hata göstermez.
   fields.forEach((field) => {

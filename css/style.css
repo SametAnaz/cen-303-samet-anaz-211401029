@@ -984,6 +984,13 @@ textarea:focus {
   justify-self: start;
 }
 
+.form-note {
+  margin-top: calc(var(--space-2) * -1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
 .form-feedback:empty {
   display: none;
 }
