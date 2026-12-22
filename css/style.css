@@ -817,7 +817,25 @@ main > .project-grid + section {
   margin-top: auto;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
+}
+
+/* Projeler sayfası yüklenirken kartlar için ayrılan alan (düzen kaymasını önler).
+   Değerler 3 kartın her ekran boyundaki yaklaşık yüksekliğidir. */
+.project-grid[aria-busy="true"] {
+  min-height: 1480px;
+}
+
+@media (min-width: 601px) {
+  .project-grid[aria-busy="true"] {
+    min-height: 940px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .project-grid[aria-busy="true"] {
+    min-height: 510px;
+  }
 }
 
 /* ==========================================================================
@@ -988,7 +1006,7 @@ textarea:focus {
   margin-top: calc(var(--space-2) * -1);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .form-feedback:empty {

@@ -65,7 +65,9 @@ function normalizeText(text) {
 
 /* ---------- Proje kartları ---------- */
 
-function createProjectCard(project) {
+// lazyImage: ana sayfada kartlar ekranın altında kaldığı için görseller geç yüklenir;
+// projeler sayfasında kartlar ilk ekranda olduğundan hemen yüklenir (LCP gecikmesin).
+function createProjectCard(project, lazyImage = false) {
   const card = createElementWithText("article", "project-card");
 
   const image = document.createElement("img");
@@ -73,7 +75,7 @@ function createProjectCard(project) {
   image.alt = project.imageAlt;
   image.width = 320;
   image.height = 200;
-  image.loading = "lazy";
+  if (lazyImage) image.loading = "lazy";
   card.append(image);
 
   const body = createElementWithText("div", "project-body");
@@ -103,9 +105,10 @@ function createProjectCard(project) {
 // animate: kartlar ilk yüklemede kaydırma animasyonuyla görünür; arama/filtre sırasında
 // her tuş vuruşunda animasyon tekrar etmesin diye doğrudan gösterilir.
 function renderProjects(container, projects, animate = false) {
+  const lazyImages = container.id === "one-cikan-projeler";
   container.replaceChildren();
   projects.forEach((project) => {
-    const card = createProjectCard(project);
+    const card = createProjectCard(project, lazyImages);
     container.append(card);
     if (animate) revealIfAvailable(card);
   });
@@ -208,11 +211,16 @@ async function loadProjectsPage(container) {
   }
 
   setStatus(statusElement, "Projeler yükleniyor…");
+  // Yüklenirken kartlar için yer ayrılır (CSS: [aria-busy]); böylece kartlar gelince
+  // alttaki bölümler aşağı kaymaz.
+  container.setAttribute("aria-busy", "true");
   try {
     allProjects = await fetchJson(PROJECTS_URL);
   } catch (error) {
     setStatus(statusElement, `Projeler yüklenemedi (${error.message}). Lütfen sayfayı yenileyin.`, true);
     return;
+  } finally {
+    container.removeAttribute("aria-busy");
   }
 
   createFilterButtons(buttonGroup, allProjects);
