@@ -17,7 +17,7 @@ yeniden yazılmış hâlidir.
 ├── 404.html          Bulunamadı sayfası
 ├── css/              Stil dosyası
 ├── js/               JavaScript dosyaları
-├── img/              Görseller (SVG çizimler, favicon, paylaşım görseli)
+├── img/              Görseller (portre, SVG çizimler, favicon, paylaşım görseli)
 ├── data/             JSON verileri
 ├── Dockerfile        Yayın imajı (nginx:alpine)
 └── nginx.conf        Sunucu yapılandırması (gzip, önbellek, 404)
@@ -39,6 +39,7 @@ kâğıdı) görünümünü paylaşır. Telefonda menü, hamburger düğmesiyle 
 Yükleniyor ve hata durumları her dinamik bölümde ekranda gösterilir. Site statik olduğu için form
 mesajı bir sunucuya gönderilmez; başarılı doğrulamada bu durum kullanıcıya açıkça yazılır.
 
+## Gereksinimlerin karşılandığı yerler
 
 ### HTML
 
