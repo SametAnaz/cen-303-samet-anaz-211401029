@@ -1,6 +1,6 @@
 # Samet Anaz — Kişisel Site (CEN303 Final Projesi)
 
-- **Canlı site:** https://web-mobil.sametanaz.com *(yayına alma aşamasında eklenecek)*
+- **Canlı site:** https://web-mobil.sametanaz.com 
 - **GitHub deposu:** https://github.com/SametAnaz/cen-303-samet-anaz-211401029
 
 CEN303 Web Mobil Programlama dersi final projesi. Kişisel sitem [beyond-samet](https://github.com/SametAnaz/beyond-samet)'in
@@ -39,10 +39,6 @@ kâğıdı) görünümünü paylaşır. Telefonda menü, hamburger düğmesiyle 
 Yükleniyor ve hata durumları her dinamik bölümde ekranda gösterilir. Site statik olduğu için form
 mesajı bir sunucuya gönderilmez; başarılı doğrulamada bu durum kullanıcıya açıkça yazılır.
 
-## Gereksinimlerin karşılandığı yerler
-
-Satır numaraları depodaki son sürüme göredir. Aynı özellik birden çok yerde kullanıldığında ilk veya
-en belirgin örnek verilmiştir.
 
 ### HTML
 
