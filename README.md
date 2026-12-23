@@ -37,7 +37,22 @@ yeniden yazılmış hâlidir.
 
 ## Ekran görüntüleri
 
-*(Geliştirme sürecinde doldurulacak.)*
+Görüntüler Playwright (Chromium) ile 375 px (telefon) ve 1280 px (masaüstü) genişlikte alındı;
+dosyalar `docs/screenshots/` klasöründedir.
+
+| Sayfa | Telefon (375 px) | Masaüstü (1280 px) |
+| --- | --- | --- |
+| Ana sayfa | <img src="docs/screenshots/index-telefon.png" alt="Ana sayfanın telefon görünümü" width="180"> | <img src="docs/screenshots/index-masaustu.png" alt="Ana sayfanın masaüstü görünümü" width="420"> |
+| Projeler | <img src="docs/screenshots/projeler-telefon.png" alt="Projeler sayfasının telefon görünümü" width="180"> | <img src="docs/screenshots/projeler-masaustu.png" alt="Projeler sayfasının masaüstü görünümü" width="420"> |
+| Hakkımda | <img src="docs/screenshots/hakkimda-telefon.png" alt="Hakkımda sayfasının telefon görünümü" width="180"> | <img src="docs/screenshots/hakkimda-masaustu.png" alt="Hakkımda sayfasının masaüstü görünümü" width="420"> |
+| İletişim | <img src="docs/screenshots/iletisim-telefon.png" alt="İletişim sayfasının telefon görünümü" width="180"> | <img src="docs/screenshots/iletisim-masaustu.png" alt="İletişim sayfasının masaüstü görünümü" width="420"> |
+
+Karanlık tema (masaüstü):
+
+<img src="docs/screenshots/index-masaustu-karanlik.png" alt="Ana sayfanın karanlık temadaki masaüstü görünümü" width="640">
+
+> Projeler sayfasının görüntüsü yalnızca ilk ekranı kapsar: görüntülerin alındığı geliştirme ortamı
+> GitHub API'ye erişemediği için alt kısımdaki depo listesi orada boş kalıyordu.
 
 ## Yayına alma (Coolify)
 
