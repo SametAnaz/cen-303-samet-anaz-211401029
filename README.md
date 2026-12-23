@@ -182,21 +182,3 @@ Docker olmadan hızlı deneme için proje klasöründe `python3 -m http.server` 
 - Projeler sayfasında GitHub depoları listeleniyor (GitHub API anahtarsız kullanıldığı için
   aynı IP'den saatte 60 istek sınırı vardır; sınır aşılırsa sayfada uyarı görünür).
 
-## Yapay zekâ kullanımı beyanı
-
-Bu proje **Claude Code** (Anthropic'in yapay zekâ destekli kodlama aracı) ile geliştirildi.
-
-- **Benim yaptıklarım:** Ödev şartnamesini, sayfaların içeriğini (projelerim, sitelerim, hakkımda
-  bilgileri) ve tasarım yönünü belirledim. Tasarım, kendi kişisel sitemin
-  ([beyond-samet](https://github.com/SametAnaz/beyond-samet)) "pafta" görünümüne dayanır.
-  Çalışmayı günlere bölen planı hazırladım. Siteyi yayına alma (Coolify kurulumu ve alan adı)
-  bana aittir.
-- **Claude Code'un yaptıkları:** Belirlediğim plana göre her gün bir aşamayı yazdı: HTML
-  iskeletleri, `css/style.css`, `js/main.js`, `js/projects.js`, `js/form.js`, JSON verileri,
-  `img/` altındaki SVG çizimler, Dockerfile ve nginx yapılandırması ile bu README'nin metinleri.
-  Kodu Playwright ile tarayıcıda (375 px ve 1280 px) ve Lighthouse ile test etti; ekran
-  görüntülerini aldı.
-- **Commitler:** Commitler, Claude Code tarafından benim adım ve e-posta adresimle, her gün gerçek
-  zamanında atıldı; commit geçmişi geliştirmenin hangi sırayla yapıldığını gösterir.
-- Hiçbir framework veya hazır kütüphane kullanılmadı; şartnamedeki kısıtlar Claude Code'a baştan
-  verildi ve her aşamada kontrol edildi.
