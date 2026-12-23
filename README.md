@@ -41,7 +41,69 @@ mesajı bir sunucuya gönderilmez; başarılı doğrulamada bu durum kullanıcı
 
 ## Gereksinimlerin karşılandığı yerler
 
-*(Geliştirme sürecinde doldurulacak.)*
+Satır numaraları depodaki son sürüme göredir. Aynı özellik birden çok yerde kullanıldığında ilk veya
+en belirgin örnek verilmiştir.
+
+### HTML
+
+| Gereksinim | Dosya ve satır |
+| --- | --- |
+| En az 3 sayfa | `index.html`, `projeler.html`, `hakkimda.html`, `iletisim.html` (+ `404.html`) |
+| Tüm sayfalarda ortak menü | `index.html` 39. satır, `projeler.html` 40, `hakkimda.html` 38, `iletisim.html` 39 (`<nav id="ana-menu">`) |
+| Anlamsal etiketler (header, nav, main, section, article, footer) | `index.html` 32 (header), 39 (nav), 51 (main), 52 (section), 110 (footer); `hakkimda.html` 85 (article) |
+| meta viewport | `index.html` 5. satır (tüm sayfalarda 5. satır) |
+| Doğrulama nitelikli form | `iletisim.html` 76 (form), 79 (`required minlength="3"`), 84 (`type="email" required`), 99 (`required minlength="10"`) |
+| Anlamlı alt metinleri | `hakkimda.html` 62; proje görselleri `data/projects.json` 9 (`imageAlt`) → `js/projects.js` 75 |
+
+### CSS (tek dosya: `css/style.css`)
+
+| Gereksinim | Satır |
+| --- | --- |
+| `:root` değişkenleri | 8 (açık tema), 46 (`.dark` karanlık tema) |
+| Flexbox | 267–268 (`.header-inner`), 288 (`.site-nav ul`), 591 (`.footer-inner`) |
+| Grid | 619–620 (`.project-grid`), 682 (`.site-row`), 717 (`.skill-grid`), 915 (`.contact-layout`) |
+| Kırılma noktaları (telefon / tablet / masaüstü) | 1103 (≤600 px), 1073 (601–1024 px), 1035 (≥1025 px) |
+| Mobilde açılıp kapanan menü | 333 (`.menu-toggle`), 1189 (`.js .site-nav` katlanmış), 1206 (`.is-open`) |
+| transition / animasyon | 97 (tema geçişi), 1249 (`.reveal` kaydırınca görünme); hareket azaltma tercihi 1262 |
+| `:hover` | 120 (bağlantılar), 320 (menü), 536 (düğmeler) |
+| `:focus` / `:focus-visible` | 144 (genel odak çerçevesi), 979 (form alanları) |
+
+### JavaScript – DOM
+
+| Gereksinim | Dosya ve satır |
+| --- | --- |
+| Harici .js dosyaları, satır içi `onclick` yok | `js/main.js`, `js/projects.js`, `js/form.js` (her sayfanın `<head>` bölümünde bağlanır) |
+| `addEventListener` ile en az 3 farklı olay | `click`: `js/main.js` 82; `submit`: `js/form.js` 118; `input`: `js/projects.js` 230 ve `js/form.js` 142; `change`: `js/form.js` 155; `keydown`: `js/main.js` 95; `blur`: `js/form.js` 163 |
+| JSON'dan `createElement` ile dinamik öğe | `js/projects.js` 39–40 (yardımcı), 70 (`createProjectCard`), 181 (kategori düğmeleri JSON'dan üretilir) |
+| Arama / filtreleme | `js/projects.js` 164 (`projectMatches`), 230 (arama), 236 (kategori filtresi) |
+| `classList` ile görünüm değişimi | karanlık mod `js/main.js` 33; mobil menü `js/main.js` 73; aktif filtre `js/projects.js` 242; hatalı alan `js/form.js` 53 |
+
+### JavaScript – veri
+
+| Gereksinim | Dosya ve satır |
+| --- | --- |
+| `fetch` + `async/await` | `js/projects.js` 13–14 (JSON), 305 ve 311 (GitHub API) |
+| Yükleniyor durumu | `js/projects.js` 121, 152, 213, 307 |
+| Hata durumu | `js/projects.js` 15 (`response.ok`), 127, 220, 285 (GitHub istek sınırı), 313 (bağlantı hatası) |
+| localStorage | tema: `js/main.js` 18 ve 26; form taslağı: `js/form.js` 76, 84, 94 |
+
+### JavaScript – form
+
+| Gereksinim | Dosya ve satır |
+| --- | --- |
+| submit'te `preventDefault` ile JS doğrulaması | `js/form.js` 118–119; kurallar 17 (`fieldValidators`) |
+| Hata mesajı ilgili alanın yanında | `js/form.js` 48–53 (`showFieldError`); mesaj alanları `iletisim.html` 80, 85, 95, 100 |
+| Başarıda geri bildirim | `js/form.js` 131 |
+
+### Güvenlik ve kod yönetimi
+
+| Gereksinim | Nerede |
+| --- | --- |
+| Kullanıcı girdisi ve API verisi `textContent` ile yazılır, `innerHTML` kullanılmaz | `js/projects.js` 24, 42; `js/form.js` 52, 64. Depoda `innerHTML` geçen tek yer bunu belirten yorum satırlarıdır. |
+| API'den gelen bağlantıların denetimi | `js/projects.js` 29 (`isSafeUrl`) |
+| API anahtarı yok | GitHub API anahtarsız kullanılır; depoda anahtar veya gizli bilgi bulunmaz. |
+| Klasör yapısı | `css/`, `js/`, `img/`, `data/` |
+| Düzenli ve anlamlı commitler | `git log` (her gün 2–4 commit, Türkçe açıklayıcı mesajlar) |
 
 ## Kullanılan API
 
@@ -119,3 +181,22 @@ Docker olmadan hızlı deneme için proje klasöründe `python3 -m http.server` 
 - `https://web-mobil.sametanaz.com/olmayan-sayfa` özel 404 sayfasını gösteriyor.
 - Projeler sayfasında GitHub depoları listeleniyor (GitHub API anahtarsız kullanıldığı için
   aynı IP'den saatte 60 istek sınırı vardır; sınır aşılırsa sayfada uyarı görünür).
+
+## Yapay zekâ kullanımı beyanı
+
+Bu proje **Claude Code** (Anthropic'in yapay zekâ destekli kodlama aracı) ile geliştirildi.
+
+- **Benim yaptıklarım:** Ödev şartnamesini, sayfaların içeriğini (projelerim, sitelerim, hakkımda
+  bilgileri) ve tasarım yönünü belirledim. Tasarım, kendi kişisel sitemin
+  ([beyond-samet](https://github.com/SametAnaz/beyond-samet)) "pafta" görünümüne dayanır.
+  Çalışmayı günlere bölen planı hazırladım. Siteyi yayına alma (Coolify kurulumu ve alan adı)
+  bana aittir.
+- **Claude Code'un yaptıkları:** Belirlediğim plana göre her gün bir aşamayı yazdı: HTML
+  iskeletleri, `css/style.css`, `js/main.js`, `js/projects.js`, `js/form.js`, JSON verileri,
+  `img/` altındaki SVG çizimler, Dockerfile ve nginx yapılandırması ile bu README'nin metinleri.
+  Kodu Playwright ile tarayıcıda (375 px ve 1280 px) ve Lighthouse ile test etti; ekran
+  görüntülerini aldı.
+- **Commitler:** Commitler, Claude Code tarafından benim adım ve e-posta adresimle, her gün gerçek
+  zamanında atıldı; commit geçmişi geliştirmenin hangi sırayla yapıldığını gösterir.
+- Hiçbir framework veya hazır kütüphane kullanılmadı; şartnamedeki kısıtlar Claude Code'a baştan
+  verildi ve her aşamada kontrol edildi.
