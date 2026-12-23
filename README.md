@@ -25,7 +25,19 @@ yeniden yazılmış hâlidir.
 
 ## Sayfalar
 
-*(Geliştirme sürecinde doldurulacak.)*
+Dört sayfa da aynı üst menüyü, alt bilgiyi, karanlık mod düğmesini ve "PAFTA" (teknik çizim
+kâğıdı) görünümünü paylaşır. Telefonda menü, hamburger düğmesiyle açılıp kapanır.
+
+| Sayfa | İçerik |
+| --- | --- |
+| **Ana sayfa** (`index.html`) | Kısa tanıtım ve yönlendirme düğmeleri, kullandığım teknolojiler, geliştirdiğim siteler (`data/sites.json` dosyasından üretilir) ve seçilmiş projeler (`data/projects.json` dosyasından üretilen kartlar). |
+| **Projeler** (`projeler.html`) | Tüm projeler kart olarak listelenir. Arama kutusu ad, açıklama ve teknolojilerde anlık arar; kategori düğmeleri JSON'daki kategorilerden üretilir. Alt bölümde GitHub API'den çekilen son güncellenen 6 herkese açık depo gösterilir. |
+| **Hakkımda** (`hakkimda.html`) | Eğitim ve çalışma yaklaşımı, uzmanlık alanları (Grid kartlar) ve odak noktaları. |
+| **İletişim** (`iletisim.html`) | İletişim bilgileri ve JavaScript ile doğrulanan iletişim formu. Yazılanlar gönderilene kadar tarayıcıda taslak olarak saklanır. |
+| **404** (`404.html`) | Bulunamayan adresler için nginx'in gösterdiği sayfa. |
+
+Yükleniyor ve hata durumları her dinamik bölümde ekranda gösterilir. Site statik olduğu için form
+mesajı bir sunucuya gönderilmez; başarılı doğrulamada bu durum kullanıcıya açıkça yazılır.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -33,7 +45,19 @@ yeniden yazılmış hâlidir.
 
 ## Kullanılan API
 
-*(Geliştirme sürecinde doldurulacak.)*
+| Kaynak | Adres | Nerede |
+| --- | --- | --- |
+| GitHub REST API (anahtarsız, herkese açık) | `https://api.github.com/users/SametAnaz/repos?sort=updated&per_page=6` | Projeler sayfası, "GitHub Depolarım" bölümü |
+| Yerel JSON | `data/projects.json` | Ana sayfa (öne çıkan projeler) ve projeler sayfası |
+| Yerel JSON | `data/sites.json` | Ana sayfa, "Geliştirdiğim Siteler" bölümü |
+
+- İstekler `fetch` ve `async/await` ile yapılır; her bölümde "yükleniyor" mesajı ve hata mesajı vardır.
+- GitHub API anahtarsız kullanıldığı için aynı IP adresinden saatte 60 istek sınırı vardır. Sınır
+  aşılırsa sayfada sınırın sıfırlanacağı saat gösterilir; bağlantı hatası, sunucu hatası ve boş liste
+  durumları için ayrı mesajlar vardır.
+- Depoda hiçbir API anahtarı bulunmaz.
+- API'den gelen metinler (depo adı, açıklama) `textContent` ile yazılır; bağlantı yalnızca
+  `github.com` adresine verilir.
 
 ## Ekran görüntüleri
 
