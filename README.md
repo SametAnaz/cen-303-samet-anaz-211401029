@@ -137,3 +137,10 @@ Karanlık tema (masaüstü):
 > GitHub API'ye erişemediği için alt kısımdaki depo listesi orada boş kalıyordu.
 
 
+
+
+## Yapay zekâ kullanımı beyanı
+
+Bu ödev, kendi kişisel web sitem [sametanaz.com](https://sametanaz.com)'dan esinlenerek saf HTML, CSS ve
+JavaScript ile baştan yazılmıştır. HTML, CSS ve JavaScript kodlarının yazımında, testlerde ve bu README'nin
+hazırlanmasında yapay zekâ asistanından (Claude Code) yararlanılmıştır.
