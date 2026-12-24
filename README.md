@@ -100,7 +100,7 @@ mesajı bir sunucuya gönderilmez; başarılı doğrulamada bu durum kullanıcı
 | API'den gelen bağlantıların denetimi | `js/projects.js` 29 (`isSafeUrl`) |
 | API anahtarı yok | GitHub API anahtarsız kullanılır; depoda anahtar veya gizli bilgi bulunmaz. |
 | Klasör yapısı | `css/`, `js/`, `img/`, `data/` |
-| Düzenli ve anlamlı commitler | `git log` (her gün 2–4 commit, Türkçe açıklayıcı mesajlar) |
+| Düzenli ve anlamlı commitler | `git log` (17 Aralık 2026'dan itibaren aşama aşama, açıklayıcı mesajlarla) |
 
 ## Kullanılan API
 
